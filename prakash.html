@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML</title>
+    <link rel="stylesheet" href="prakash.css">
+</head>
+<body>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; }
+  header { background: #222; color: white; padding: 10px; display: flex; justify-content: space-between; align-items: center; }
+  nav a { color: white; margin-left: 15px; text-decoration: none; }
+  .container { padding: 20px; }
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+  .product { background: white; padding: 10px; border-radius: 5px; text-align: center; }
+  .product img { width: 100%; height: 150px; object-fit: cover; }
+  .btn { display: inline-block; padding: 8px 12px; background: #007bff; color: white; border: none; cursor: pointer; border-radius: 5px; }
+  .cart { background: white; padding: 15px; border-radius: 5px; margin-top: 20px; }
+  footer { text-align: center; padding: 10px; background: #222; color: white; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mpnk Shop</h1>
+  <nav>
+    <span>Cart (<span id="cart-count">0</span>)</span>
+  </nav>
+</header>
+
+<div class="container">
+  <h2>Our Products</h2>
+  <div class="product-grid" id="product-list"></div>
+
+  <div class="cart">
+    <h3>Your Cart</h3>
+    <div id="cart-items"></div>
+    <h4>Total: ₹<span id="cart-total">0</span></h4>
+  </div>
+</div>
+
+<footer>© 2025 Mpnk</footer>
+
+<script>
+const products = [
+  { id: 1, name: "Lamborghini", price: 550000, img: "https://wallpaperaccess.com/full/1504444.jpg" },
+  { id: 2, name: "Rolls Rocye", price: 35000000, img: "https://wallpaperaccess.com/full/422983.jpg" },
+  { id: 3, name: "Thar", price: 800000, img: "https://wallpaperaccess.com/full/3939250.jpg" },
+  { id: 4, name: "TATA", price: 450000, img: "https://wallpaperaccess.com/full/9271437.jpg" }
+];
+
+function loadCart() { return JSON.parse(localStorage.getItem("cart")) || []; }
+function saveCart(cart) { localStorage.setItem("cart", JSON.stringify(cart)); }
+function updateCartCount() {
+  const cart = loadCart();
+  document.getElementById("cart-count").innerText = cart.reduce((sum, p) => sum + p.qty, 0);
+}
+function addToCart(id) {
+  let cart = loadCart();
+  const item = cart.find(p => p.id === id);
+  if (item) { item.qty++; } else { cart.push({ id, qty: 1 }); }
+  saveCart(cart);
+  updateCart();
+}
+function removeFromCart(id) {
+  let cart = loadCart().filter(p => p.id !== id);
+  saveCart(cart);
+  updateCart();
+}
+function renderProducts() {
+  const list = document.getElementById("product-list");
+  list.innerHTML = "";
+  products.forEach(p => {
+    list.innerHTML += `
+      <div class="product">
+        <img src="${p.img}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p>₹${p.price}</p>
+        <button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
+      </div>
+    `;
+  });
+}
+function updateCart() {
+  updateCartCount();
+  const cart = loadCart();
+  const cartItems = document.getElementById("cart-items");
+  cartItems.innerHTML = "";
+  let total = 0;
+  cart.forEach(item => {
+    const product = products.find(p => p.id === item.id);
+    total += product.price * item.qty;
+    cartItems.innerHTML += `
+      <p>${product.name} x ${item.qty} - ₹${product.price * item.qty} 
+      <button class="btn" style="background:red" onclick="removeFromCart(${product.id})">Remove</button></p>
+    `;
+  });
+  document.getElementById("cart-total").innerText = total;
+}
+document.addEventListener("DOMContentLoaded", () => {
+  renderProducts();
+  updateCart();
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+</body>
+</html>                                  

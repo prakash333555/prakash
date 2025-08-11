@@ -1,0 +1,21 @@
+
+body{
+    margin-left: 15rem;
+    background: linear-gradient(to right, #ff8177 0%, #ff867a 0%, #ff8c7f 21%, #f99185 52%, #cf556c 78%, #b12a5b 100%);
+}
+
+h1{
+   color: rgb(205, 12, 31);
+   
+    
+}
+
+p{
+    color: rgb(8, 8, 8);
+}
+
+.btn{
+    color: tomato;
+    background-color: aquamarine;
+    border-radius: 30px;
+}

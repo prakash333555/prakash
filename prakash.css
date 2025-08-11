@@ -1,0 +1,12 @@
+ body {
+     margin-left: 15rem
+ }
+
+ #forms {
+    padding: 20px;
+     background-color: rgb(49, 157, 240);
+     text-align:left;
+     color: black;
+     width: 500px;
+     height: auto;
+ }
